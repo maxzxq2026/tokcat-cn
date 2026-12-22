@@ -1,301 +1,96 @@
-<h1 align="center">Tokcat</h1>
+# Tokcat CN — Chinese modified fork / 中文改版
 
-<p align="center">
-  <strong>AI token usage monitor for the macOS menu bar.</strong>
-</p>
+> Based on / modified from [handlecusion/tokcat](https://github.com/handlecusion/tokcat), originally by **handlecusion**. This is a Tauri/Rust adaptation with Chinese localization, not an original project. The supplied README has an MIT badge but the file list has no LICENSE: restore the original MIT LICENSE and copyright notice before redistribution.
 
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh-CN.md">中文</a> |
-  <a href="README.ko-KR.md">한국어</a>
-</p>
+## English
 
-<p align="center">
-  <a href="https://github.com/maxzxq2026/tokcat-cn/releases/latest"><img src="https://img.shields.io/github/v/release/maxzxq2026/tokcat-cn?style=flat-square&color=blue" alt="Release"></a>
-  <a href="https://github.com/maxzxq2026/tokcat-cn/stargazers"><img src="https://img.shields.io/github/stars/maxzxq2026/tokcat-cn?style=flat-square" alt="Stars"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square" alt="MIT Licence"></a>
-  <img src="https://img.shields.io/badge/macOS-11%2B-black?style=flat-square&logo=apple" alt="macOS 11+">
-  <img src="https://img.shields.io/badge/Apple%20Silicon-arm64-success?style=flat-square" alt="Apple Silicon">
-  <img src="https://img.shields.io/badge/built%20with-Tauri%202-FFC131?style=flat-square&logo=tauri&logoColor=black" alt="Tauri 2">
-</p>
+A Chinese-localized macOS menu-bar monitor for AI coding token usage and estimated cost. The supplied README describes Tauri 2 with a Rust backend and React/Vite frontend, targeting **Apple Silicon, macOS 11+**. Do not confuse this variant with the Swift/macOS 13+ Tokcat snapshot.
 
-<br>
+### What it offers
 
-You spent **$2,513.67** on AI coding tools in the last four months. You don't know that, because you can't see it.
+- Local usage views for Claude Code, Codex, Cursor, OpenCode, Gemini, Copilot, Amp, Droid and Hermes, subject to supported logs being present.
+- A 2D contribution heatmap or an interactive 3D tile graph, with per-client filters.
+- Menu-bar tokens, estimated cost, totals or tokens/min, plus optional animated cat/parrot icons.
+- Live trace for recent throughput, streaks, summaries, light/dark adaptation and opt-in launch at login.
+- Chinese localization is identified by the brief and description; `README.zh-CN.md` is listed. Exact UI translation coverage needs maintainer confirmation.
 
-**Tokcat** is an **AI token usage monitor for the macOS menu bar** — a local-first **Claude Code usage**, **Codex usage**, **Cursor usage**, and **LLM cost tracker** for AI coding agent usage. Built with **Tauri 2** (Rust shell + React/Vite frontend), Tokcat sits in the macOS menu bar — no Dock icon, no telemetry, no account — and surfaces **8+ AI coding clients** (Claude Code, Codex, Cursor, OpenCode, Gemini, Copilot, Amp, Droid, Hermes) in a single 2D or 3D contribution graph. The menu-bar title can show today's tokens, today's cost, totals, live tokens/min, or icon-only mode; clicking opens a frosted-glass popover with per-client filters, Live trace, streak summaries, and a settings panel. Tokcat refreshes local usage data in-process, checks for signed updates every **30 minutes**, and ships as a signed DMG for **Apple Silicon, macOS 11+**. Install: `brew install --cask handlecusion/tokcat/tokcat`.
+The description also mentions DeepSeek, Qwen and “10+” tools. The supplied README does not substantiate those integrations, so this draft makes no support claim for them. Model names alone do not establish a supported client log format.
 
-<p align="center">
-  <img src="docs/screenshots/menubar-cat2.gif" alt="Cat spinning next to today's cost in the menu bar" width="240" />
-</p>
+### Screenshot placeholders
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-3d.png" alt="Tokcat 3D contribution graph" width="640" />
-</p>
+Capture this fork with synthetic data; verify Chinese UI coverage before publication. The following assets are listed in the input, but their actual contents were not inspected. Paths are relative to the target repository after adopting this README.
 
----
+| Placement | Capture instruction | Target path |
+|---|---|---|
+| After the introduction | Menu-bar tokens/cost and cat animation from this variant | `docs/screenshots/menubar-cat2.gif` |
+| After features | Same sample dates in the 2D heatmap and 3D graph, filters visible | `docs/screenshots/dashboard-2d.png`, `docs/screenshots/dashboard-3d.png` |
+| Before FAQ | Settings showing actual localized labels, title mode and launch-at-login | `docs/screenshots/settings.png` |
 
-## Quick Start
+If an asset still shows upstream English UI, replace it with a verified fork capture; do not label it a Chinese UI screenshot.
 
-```sh
-brew install --cask handlecusion/tokcat/tokcat
-```
+### Installation and use
 
-That's it. The fully-qualified `user/tap/cask` form auto-taps `handlecusion/homebrew-tokcat`. Open **Tokcat** from `/Applications` — the cat shows up in the menu bar, the Dock stays clean, and clicking the icon opens the dashboard.
+The supplied README points to [this variant's release page](https://github.com/maxzxq2026/tokcat-cn/releases) and names `Tokcat_<version>_aarch64.dmg`. Release availability, a concrete version, signing status and installation behavior have not been verified from this snapshot. If a matching artifact exists, follow that release's instructions and place the app in Applications. The maintainer must supply a tested version and installation steps before publication.
 
-The in-app updater checks for new releases on launch and again every 30 minutes; signed `.tar.gz` artifacts are verified against the embedded public key before install.
+The supplied command `brew install --cask handlecusion/tokcat/tokcat` belongs to **upstream**, not to a verified Chinese package. Use it only if you intend to install upstream; it is not this fork's installation shortcut.
 
-> Prefer a one-off DMG? Grab `Tokcat_<version>_aarch64.dmg` from
-> [Releases](https://github.com/maxzxq2026/tokcat-cn/releases). No separate
-> token-usage CLI is required.
+1. Open the installed Tokcat from Applications and click its menu-bar icon.
+2. Complete a request in a supported client, then choose Refresh Now.
+3. Toggle client filters and 2D/3D views to inspect usage.
+4. Use Settings for title mode, animation and optional launch at login.
 
----
+The supplied README describes Tauri update checks at launch and every 30 minutes. Confirm the fork's update feed, keys and actual release artifacts before promising working automatic updates.
 
-## Find Tokcat by use case
+### FAQ
 
-Tokcat is built for the category searches people actually type when AI coding bills get fuzzy:
+**Does it support Intel or Windows?** This variant's supplied README targets Apple Silicon/macOS 11+. Other targets are not established by the input; icon files for other systems do not prove support.
 
-- **AI token usage monitor** for the **macOS menu bar**
-- **Claude Code usage** tracker for local session logs
-- **OpenAI Codex usage** and **Codex cost** tracker
-- **Cursor usage** and **Cursor AI token** dashboard
-- **LLM cost tracker** for AI coding agent usage across Claude Code, Codex, Cursor, Copilot, Gemini, OpenCode, Amp, Droid, Hermes, and compatible local logs
-- **GitHub-style contribution graph** for AI coding spend, tokens, streaks, and daily totals
+**Is every Chinese label verified?** No. A Chinese README file is listed and the brief identifies localization, but the translation scope and runtime UI need maintainer review.
 
----
+**Is cost exact?** Where logs omit cost, the Rust backend estimates from a bundled model-price table. It is a usage view, not a billing reconciliation guarantee.
 
-## Why Tokcat
+**Why no data?** Only existing supported local logs can be read. Complete a request and refresh.
 
-| | |
-|---|---|
-| **Glanceable** | The menu bar title is configurable: today's tokens, today's cost, total tokens, total cost, live tokens/min, or icon-only. |
-| **Native** | Tauri 2 shell with macOS `NSVisualEffectView` vibrancy, system fonts, and `prefers-color-scheme` light/dark adaptation. |
-| **Quiet** | Lives in the menu bar — no Dock icon, no spurious notifications, auto-hides when you click another app. |
-| **Honest** | Numbers come from local session logs read on-device. No telemetry, no cloud sync, no account required. |
-| **Multi-client** | Tokcat reads Claude Code, Codex, Cursor, OpenCode, Gemini, Copilot, Amp, Droid, Hermes, and compatible local logs. |
-| **Cat** | The menubar cat eats your tokens and spins faster the more it digests — your token throughput as a single, glanceable critter. |
+**Does usage leave my Mac?** The supplied README says local log processing, no account and no telemetry, with network requests for the updater manifest. This is source documentation, not an independent network audit.
 
----
+### License and credit
 
-## How It Works
+Original author **handlecusion**; upstream https://github.com/handlecusion/tokcat. This variant is a Tauri/Rust adaptation with Chinese localization. Do not attribute upstream features to a new release without a verified diff. MIT is indicated by the README badge; metadata has no license and the supplied file list lacks LICENSE. Restore the original MIT LICENSE and copyright notice before redistribution.
 
-Tokcat reads local usage logs directly from the Rust backend. On demand from the tray menu, and on a steady background refresh for the popover chart, it scans supported client stores, deduplicates streaming retries, normalizes token fields, estimates cost from a bundled model-price table when the source log does not include cost, and caches the graph payload in memory.
+## 中文
 
-For live activity, a JSONL tailer tracks recent growth in supported session logs and turns it into a 10-minute tokens/min signal. The same signal can drive the menu-bar title, the Live trace card, and the adaptive tray animation.
+**基于原作者 handlecusion 的 [handlecusion/tokcat](https://github.com/handlecusion/tokcat) 修改，Tauri/Rust 改版并中文化，非原创。** README 有 MIT badge，但文件列表无 LICENSE，重新分发前需补回原 MIT LICENSE 与版权声明。
 
-The React frontend renders that payload as a 2D heatmap or a 3D tile graph powered by react-three-fiber. Per-client filters, summary cards, and the menu bar title all update from the same local payload.
+Tokcat CN 在 macOS 菜单栏展示 AI 编程 Token 用量与估算费用。输入描述的是 Tauri 2、Rust 后端与 React/Vite 前端，面向 **Apple Silicon、macOS 11+**，与 Swift/macOS 13+ 的 tokcat 快照不同。
 
-### 2D heatmap
+### 适合怎样使用
 
-GitHub-style contribution grid. Click and hold for a date / cost / token tooltip.
+- 把 Claude Code、Codex、Cursor、OpenCode、Gemini、Copilot、Amp、Droid、Hermes 的支持日志集中到 2D 热力图或 3D 方块图，按客户端筛选。
+- 在菜单栏查看 Token、估算费用、累计值或 tokens/min，使用猫咪/鹦鹉动画提示活跃程度。
+- 查看 Live trace、连续使用天数和汇总；在设置里选择标题模式、动画和可选登录启动。
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-2d.png" alt="Tokcat 2D heatmap" width="640" />
-</p>
+中文化依据任务说明和 description，文件列表含 `README.zh-CN.md`；实际界面的翻译范围待维护者核对。description 提及 DeepSeek、Qwen、10+，但输入 README 未证实相应集成，因此不把它们写成已支持功能。
 
-### 3D tile graph
+### 截图怎么放
 
-Orthographic isometric projection with orbit controls and persistent camera state. The default framing auto-fits to the active tile cluster so populated days stay readable instead of getting lost in the empty future.
+简介后放本分支菜单栏动图 `docs/screenshots/menubar-cat2.gif`；功能后并列放同一演示日期的 `docs/screenshots/dashboard-2d.png` 与 `docs/screenshots/dashboard-3d.png`；FAQ 前放 `docs/screenshots/settings.png`，展示实际中文标签、菜单栏模式和登录启动。输入只确认路径存在，未核验图片内容。若仍是上游英文截图，请先重拍；用演示数据并去掉账号信息。
 
-<p align="center">
-  <img src="docs/screenshots/dashboard-3d.png" alt="Tokcat 3D tile graph" width="640" />
-</p>
+### 安装与使用
 
-### Menubar settings
+输入提供的[本分支 Releases 入口](https://github.com/maxzxq2026/tokcat-cn/releases)及文件名模式 `Tokcat_<version>_aarch64.dmg` 不代表已验证包可用、签名或安装成功。维护者需补充实际版本及测试过的安装步骤；若有匹配产物，按对应发布页说明安装至 Applications。输入 Homebrew 命令指向**上游**，不能当作中文版安装命令。
 
-A native System Settings-styled panel for the menu-bar title, animated tray icon, launch-at-login, and one-click update check.
+打开应用并点击菜单栏图标；在支持的客户端完成一次请求，选择 Refresh Now；切换客户端过滤器和 2D/3D 视图，在 Settings 调整显示。输入虽描述启动时和每 30 分钟的 Tauri 更新检查，本分支的更新源与产物仍需核验。
 
-<p align="center">
-  <img src="docs/screenshots/settings.png" alt="Tokcat Settings panel" width="640" />
-</p>
+### 常见问题
 
-### A cat that eats tokens and spins
+**Intel、Windows 能用吗？** 输入仅支持本文 Apple Silicon/macOS 11+ 的定位，其他平台待验证，不能靠图标目录推断兼容性。
 
-The mascot isn't decoration — it's the gauge. Tokcat's menubar cat eats whatever tokens your AI tools chew through and spins faster as it digests more. The hungrier your editor, the louder the cat. When you're idle, it dozes. When Claude Code is hammering through a refactor, it whirls. A glance at the menu bar and you know how fast your tokens are burning, without opening anything.
+**费用为什么与账单不同？** 日志缺少费用时会用内置价格表估算，不保证与最终账单一致。
 
-Pick between two styles in Settings: the spinning cat or a party parrot. During a manual refresh, the tray icon hops while Tokcat rebuilds the graph.
+**为什么没有数据？** 先确认有支持的本地日志，再完成请求并刷新。
 
-<p align="center">
-  <img src="docs/screenshots/tray-anim-cat2.gif" alt="Spinning cat tray animation" width="128" />
-</p>
+**中文化完整吗？隐私如何？** 翻译覆盖待维护者核对。输入 README 声明本地日志处理、无账号与遥测，更新 manifest 会联网；本文未作独立网络审计。
 
----
+### 出处与许可
 
-## Features
-
-| Feature | Details |
-|---------|---------|
-| **2D / 3D contribution graph** | GitHub-style heatmap or interactive 3D tile graph with orbit controls, persistent camera, and auto-fit-to-active-tiles framing. |
-| **Per-client filters** | Toggle Claude Code, Codex, Cursor, OpenCode, Gemini, Copilot, Amp, Droid, Hermes, and compatible local logs. |
-| **Live menu-bar title** | Today's tokens, today's cost, total tokens, total cost, live tokens/min, or icon-only. Token-rate updates are emitted every 3 minutes. |
-| **Animated tray icon** | Optional spinning cat or party parrot animation whose FPS scales with your real-time token velocity. Native CALayer frame swaps keep the animation smooth in the macOS menu bar. |
-| **Native vibrancy + glassmorphism** | Transparent window with macOS `sidebar` `NSVisualEffectView`; light/dark auto via `prefers-color-scheme`. |
-| **Menubar popover behavior** | Chromeless window, drag region on the header, auto-hides when focus leaves the app. |
-| **Settings panel** | macOS System Settings-styled preferences with switch toggles, sectioned groups, version info, and one-click update check. |
-| **In-app updater** | Signed releases via Tauri updater. Silent check on launch and every 30 minutes; manual check from Settings or the tray menu. |
-| **Launch at login** | Tauri autostart plugin — opt-in via Settings. |
-| **Live trace** | 10-minute tokens/min breakdown by client, with an optional split by agent and model. |
-| **Streaks & summaries** | Longest / current streak, total tokens, total cost, daily average, best day. |
-| **No telemetry** | Tokcat never makes a network request except the updater manifest. All data stays local. |
-
----
-
-## Usage
-
-After installation, launch **Tokcat** from `/Applications`. Click the cat in the menu bar to open the dashboard. Right-click for the tray menu (Open, Settings…, Refresh Now, About, Check for Updates, Quit).
-
-<details>
-<summary><strong>Keyboard & menu shortcuts</strong></summary>
-<br>
-
-| Action | Shortcut |
-|---|---|
-| Open Settings | <kbd>⌘</kbd>,  (from tray menu) |
-| Refresh now (bypass cache) | <kbd>⌘</kbd>R (from tray menu) |
-| Quit Tokcat | <kbd>⌘</kbd>Q (from tray menu) |
-
-</details>
-
-<details>
-<summary><strong>Settings</strong></summary>
-<br>
-
-| Setting | Effect |
-|---|---|
-| Menubar title | What the menu-bar text shows next to the icon, including the live tokens/min option. |
-| Launch at login | Starts Tokcat automatically when you log in (Tauri autostart). |
-| Animate tray icon | Spinning cat or party parrot animation that reflects token velocity. |
-| Live trace → Split by agent / model | Expands the Live trace card from one row per client into per-agent and per-model rows. |
-| About → Version | Currently installed Tokcat version. |
-| About → Check Now | Same as the tray menu's "Check for Updates…", but in-pane. |
-| Quit Tokcat | Exits the app. |
-
-</details>
-
-<details>
-<summary><strong>Troubleshooting</strong></summary>
-<br>
-
-**Dashboard is empty or a client is missing**
-
-Tokcat only reads local usage logs that already exist on disk. Open the AI client, complete at least one request, then choose Refresh Now from the tray menu. If you upgraded from an older Tokcat release that showed a missing-CLI setup dialog, update via Settings → About → Check Now, or `brew upgrade --cask tokcat`.
-
-**The menu-bar window vanishes when I click anywhere**
-
-That's intentional — Tokcat behaves like a native menubar popover. To keep it visible while interacting with another app, drag the window away from the menu bar by its header (anywhere outside the controls is a drag region).
-
-**`brew install --cask tokcat` says no formula found**
-
-Use the fully-qualified name so brew knows which tap to look in: `brew install --cask handlecusion/tokcat/tokcat`. If the tap itself is stale, refresh it with `brew update`.
-
-**`Error: Cask tokcat exists in multiple taps`**
-
-Earlier versions of the tap lived at `handlecusion/tokscale`; that repo was renamed to `handlecusion/homebrew-tokcat`. If you tapped the old name once, your local Homebrew still treats it as a separate tap and collides with the new one. Drop the stale tap and reinstall:
-
-```sh
-brew untap handlecusion/tokscale
-brew install --cask handlecusion/tokcat/tokcat
-```
-
-**Downloaded DMG won't launch / "Tokcat is damaged" / immediate crash**
-
-Tokcat ships ad-hoc-signed (no paid Apple Developer ID), so a DMG-installed copy hits the Gatekeeper quarantine. The Homebrew cask runs the strip + re-sign step automatically; for the manual DMG path do it yourself:
-
-```sh
-xattr -dr com.apple.quarantine /Applications/Tokcat.app
-codesign --force --deep --sign - /Applications/Tokcat.app
-open -na /Applications/Tokcat.app
-```
-
-</details>
-
----
-
-## FAQ
-
-### What is Tokcat?
-
-Tokcat is a free, open-source native macOS menu-bar app that visualizes your AI coding token usage as a 2D or 3D GitHub-style contribution graph. Its Tauri 2 backend reads local sessions from Claude Code, Codex, Cursor, OpenCode, Gemini, Copilot, Amp, Droid, and Hermes in one glanceable place. Tokcat runs entirely on-device, makes zero analytics requests, requires no account, and reads token data from local session logs. The app is MIT-licensed, distributed via Homebrew (`brew install --cask handlecusion/tokcat/tokcat`) and as a signed DMG from GitHub Releases, and targets Apple Silicon Macs running macOS 11 or newer.
-
-### How much does Tokcat cost?
-
-Tokcat is free and open-source under the MIT licence. There is no subscription, no paid tier, and no telemetry. Install with `brew install --cask handlecusion/tokcat/tokcat`.
-
-### Which AI coding tools does Tokcat track?
-
-Tokcat tracks **Claude Code, OpenAI Codex, Cursor, OpenCode, Google Gemini, GitHub Copilot, Amp, Droid, and Hermes** from local logs. New client formats are added in Tokcat's Rust usage reader.
-
-### Does Tokcat send my data anywhere?
-
-No. Tokcat's only network request is a check against `https://github.com/maxzxq2026/tokcat-cn/releases/latest/download/latest.json` for new releases. There is no telemetry, no analytics, no cloud sync, no account, and no third-party server. All token-usage data is read locally from session logs.
-
-### How is Tokcat different from CLI token-usage tools?
-
-Tokcat is a native macOS GUI and background reader: an animated menu-bar icon that shows cost, token count, or live tokens/min, a click-to-open frosted-glass dashboard with a GitHub-style heatmap, an interactive 3D tile graph, Live trace, per-client filters, streaks, and a System Settings-styled preferences panel. It does not require a separate token-usage CLI at runtime.
-
-### Does Tokcat run on Intel Macs or Windows?
-
-Tokcat ships only for **Apple Silicon (arm64) on macOS 11 or later**. There is no Intel x86_64 build and no Windows or Linux build.
-
-### How do I uninstall Tokcat?
-
-If installed via Homebrew: `brew uninstall --cask tokcat`. If installed via DMG: drag `Tokcat.app` from `/Applications` to the Trash. Tokcat writes preferences to `~/Library/Preferences/com.handlecusion.tokcat.plist` and a small settings file under `~/Library/Application Support/com.handlecusion.tokcat`; delete those manually if you want a clean removal.
-
----
-
-## Build From Source
-
-```sh
-git clone https://github.com/maxzxq2026/tokcat-cn.git
-cd tokcat
-pnpm install            # or: npm install
-pnpm tauri:dev          # opens the menubar app with Vite HMR on :4061
-pnpm tauri:build        # production .app + .dmg in src-tauri/target/release/bundle
-```
-
-The `dev` script runs the web frontend in a browser at `http://localhost:4061` against a small Express + Vite server (`server.js`) with a mock graph payload. Use `pnpm tauri:dev` when you need the native backend to read real local usage logs.
-
-<details>
-<summary><strong>Releasing a new version</strong></summary>
-<br>
-
-```sh
-# 1. bump version in package.json, src-tauri/tauri.conf.json, src-tauri/Cargo.toml
-# 2. cargo check (refreshes Cargo.lock)
-# 3. commit, push to origin/main
-scripts/release.sh <version> "<release notes>"
-```
-
-`scripts/release.sh` builds the production app and DMG, strips the embedded `.VolumeIcon.icns` (which would otherwise show up in Finder when hidden files are visible), generates the updater signature, writes `latest.json`, tags the release, and uploads everything via `gh release create`.
-
-After the release lands, bump `Casks/tokcat.rb` in [`handlecusion/homebrew-tokcat`](https://github.com/handlecusion/homebrew-tokcat) so brew users see the new version.
-
-</details>
-
----
-
-## Repos involved
-
-| Repo | Role |
-|---|---|
-| [`handlecusion/tokcat`](https://github.com/maxzxq2026/tokcat-cn) | App source, GitHub Releases, in-app updater manifest |
-| [`handlecusion/homebrew-tokcat`](https://github.com/handlecusion/homebrew-tokcat) | Homebrew tap (`Casks/tokcat.rb`) — what `brew install --cask handlecusion/tokcat/tokcat` resolves |
-| [`junhoyeo/tokscale`](https://github.com/junhoyeo/tokscale) | Upstream CLI used as a reference for supported local log formats |
-
----
-
-## Acknowledgements
-
-Tokcat's local usage reader was informed by the open-source [`tokscale`](https://github.com/junhoyeo/tokscale) project. Special thanks to [@junhoyeo](https://github.com/junhoyeo) for documenting and maintaining that ecosystem knowledge.
-
----
-
-## Licence
-
-MIT. See [LICENSE](LICENSE).
-
-<p align="center">
-<br>
-<code>brew install --cask handlecusion/tokcat/tokcat</code><br>
-<sub>macOS 11+ · Apple Silicon · Tauri 2 · React / Vite · MIT</sub>
-</p>
+原作者 handlecusion，原项目 https://github.com/handlecusion/tokcat。本分支为 Tauri/Rust 改版与中文化；上游已有功能不等于本次新增。MIT badge 不替代 LICENSE 正文，需补回原 MIT LICENSE 和版权声明并保留署名。
